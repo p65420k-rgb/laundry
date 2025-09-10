@@ -1,0 +1,203 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: hsl(230, 25%, 3%);
+  --foreground: hsl(210, 20%, 98%);
+  --card: hsl(230, 20%, 8%);
+  --card-foreground: hsl(210, 20%, 98%);
+  --primary: hsl(195, 100%, 50%);
+  --primary-foreground: hsl(230, 25%, 3%);
+  --secondary: hsl(142, 76%, 36%);
+  --secondary-foreground: hsl(230, 25%, 3%);
+  --muted: hsl(230, 15%, 15%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(45, 93%, 47%);
+  --accent-foreground: hsl(230, 25%, 3%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 20%, 98%);
+  --border: hsl(215, 27%, 32%);
+  --input: hsl(230, 15%, 15%);
+  --ring: hsl(195, 100%, 50%);
+  --radius: 0.75rem;
+  --font-sans: 'Inter', ui-sans-serif, system-ui;
+  --font-mono: 'Orbitron', ui-monospace, monospace;
+  --neon-cyan: hsl(180, 100%, 50%);
+  --neon-purple: hsl(280, 100%, 70%);
+  --neon-green: hsl(120, 100%, 50%);
+  --neon-pink: hsl(330, 100%, 70%);
+}
+
+.dark {
+  --background: hsl(230, 25%, 3%);
+  --foreground: hsl(210, 20%, 98%);
+  --card: hsl(230, 20%, 8%);
+  --card-foreground: hsl(210, 20%, 98%);
+  --primary: hsl(195, 100%, 50%);
+  --primary-foreground: hsl(230, 25%, 3%);
+  --secondary: hsl(142, 76%, 36%);
+  --secondary-foreground: hsl(230, 25%, 3%);
+  --muted: hsl(230, 15%, 15%);
+  --muted-foreground: hsl(215, 20%, 65%);
+  --accent: hsl(45, 93%, 47%);
+  --accent-foreground: hsl(230, 25%, 3%);
+  --destructive: hsl(0, 84%, 60%);
+  --destructive-foreground: hsl(210, 20%, 98%);
+  --border: hsl(215, 27%, 32%);
+  --input: hsl(230, 15%, 15%);
+  --ring: hsl(195, 100%, 50%);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+    background: radial-gradient(ellipse at top, hsl(230, 25%, 8%) 0%, hsl(230, 25%, 3%) 100%);
+    min-height: 100vh;
+  }
+}
+
+@layer components {
+  .stars::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+      radial-gradient(2px 2px at 20px 30px, rgba(255,255,255,0.3), transparent),
+      radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.2), transparent),
+      radial-gradient(1px 1px at 90px 40px, rgba(255,255,255,0.4), transparent);
+    background-repeat: repeat;
+    background-size: 200px 100px;
+    animation: float 20s infinite linear;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .glow-border {
+    box-shadow: 
+      0 0 20px rgba(0, 212, 255, 0.3),
+      0 0 40px rgba(0, 212, 255, 0.2),
+      inset 0 0 20px rgba(0, 212, 255, 0.1);
+    border: 1px solid rgba(0, 212, 255, 0.5);
+  }
+
+  .glow-text {
+    text-shadow: 0 0 10px currentColor;
+  }
+
+  .scan-line {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .scan-line::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(0, 212, 255, 0.4), transparent);
+    animation: scan 3s infinite;
+  }
+
+  .pulse-glow {
+    animation: pulse-glow 2s infinite;
+  }
+
+  .hologram {
+    background: linear-gradient(135deg, 
+      rgba(0, 212, 255, 0.1) 0%, 
+      rgba(0, 212, 255, 0.05) 50%, 
+      rgba(0, 212, 255, 0.1) 100%);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  .data-grid {
+    background-image: 
+      linear-gradient(rgba(0, 212, 255, 0.1) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0, 212, 255, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .typing::after {
+    content: '|';
+    animation: blink 1s infinite;
+  }
+
+  .nav-link {
+    @apply flex items-center px-4 py-3 rounded-lg text-muted-foreground transition-all duration-300;
+  }
+
+  .nav-link:hover {
+    @apply text-primary;
+    background: rgba(0, 212, 255, 0.1);
+    box-shadow: 0 0 10px rgba(0, 212, 255, 0.2);
+  }
+
+  .nav-link.active {
+    @apply text-primary;
+    background: rgba(0, 212, 255, 0.2);
+    box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+    border: 1px solid rgba(0, 212, 255, 0.3);
+  }
+
+  .neon-cyan {
+    color: var(--neon-cyan);
+    text-shadow: 0 0 10px var(--neon-cyan);
+  }
+
+  .neon-purple {
+    color: var(--neon-purple);
+    text-shadow: 0 0 10px var(--neon-purple);
+  }
+
+  .neon-green {
+    color: var(--neon-green);
+    text-shadow: 0 0 10px var(--neon-green);
+  }
+
+  .neon-pink {
+    color: var(--neon-pink);
+    text-shadow: 0 0 10px var(--neon-pink);
+  }
+}
+
+@layer utilities {
+  .animation-delay-2000 {
+    animation-delay: 2s;
+  }
+  
+  .animation-delay-4000 {
+    animation-delay: 4s;
+  }
+}
+
+@keyframes float {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-200px); }
+}
+
+@keyframes scan {
+  0% { left: -100%; }
+  100% { left: 100%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px rgba(0, 212, 255, 0.3); }
+  50% { box-shadow: 0 0 30px rgba(0, 212, 255, 0.6); }
+}
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  51%, 100% { opacity: 0; }
+}
